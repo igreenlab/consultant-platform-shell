@@ -136,6 +136,16 @@ export const moduleRegistry: ModuleManifest[] = [
         surfaceInVOSidebar: true,
         voTriggerable: true,
       },
+      // Geração de convite nominal (nome completo, CPF e telefone do convidado →
+      // QR Code). Pedido de 10/12/2026: a tela precisa existir dentro do VO.
+      {
+        label: 'Gerar Convites',
+        icon: 'QrCode',
+        to: '/gerar-convites',
+        group: 'Eventos',
+        surfaceInVOSidebar: true,
+        voTriggerable: true,
+      },
       {
         label: 'Convites na Equipe',
         icon: 'Users',
