@@ -6,8 +6,12 @@ repositório): `SessionProvider`/`useSession`, `moduleRegistry`, `ModuleSlot`,
 `federationShared`.
 
 Auditoria original: 2026-08-07 (autor: Dario C Oliveira). Revalidada em
-2026-08-17 contra o `main` atual, já com os módulos `creators` e `store` ligados
-no registry.
+2026-08-17 (módulos `creators`/`store` ligados no registry) e em 2026-12-11
+contra o `main` atual — os três fixes de 2026-08-17 confirmados mesclados
+(PR #5) e presentes no código hoje. O único drift desde então (PR #6) foram
+dois itens novos de menu sem flag `admin` (`Ranking 3 Estrelas`,
+`Gerar Convites`), que seguem as duas barreiras do registry normalmente —
+sem achado.
 
 Sem segredo hardcoded (nem na árvore atual, nem no histórico), sem XSS
 (`dangerouslySetInnerHTML`/`innerHTML`), sem `eval`/`new Function`, sem
@@ -23,11 +27,12 @@ precisam ser avaliadas junto com o repo do host e os backends de cada módulo.
 
 | Item | Auditoria | Status no `main` |
 |---|---|---|
-| `isTokenExpired()` existia mas não era usado no próprio Provider | 2026-08-07 | ⏳ Aguardando merge de `security` |
-| `apiBase` sem validação de origem no fetch default | 2026-08-07 | ⏳ Aguardando merge de `security` |
-| Guard de origem burlável por URL protocol-relative (`//host`) | 2026-08-17 | ⏳ Aguardando merge de `security` |
-| Logout de expiração só no mount, sem timer no `exp` | 2026-08-17 | ⏳ Aguardando merge de `security` |
-| `isAdminRoute` não cobria sub-rotas da rota admin | 2026-08-17 | ⏳ Aguardando merge de `security` |
+| `isTokenExpired()` existia mas não era usado no próprio Provider | 2026-08-07 | ✅ Corrigido e confirmado no `main` (12/2026) |
+| `apiBase` sem validação de origem no fetch default | 2026-08-07 | ✅ Corrigido e confirmado no `main` (12/2026) |
+| Guard de origem burlável por URL protocol-relative (`//host`) | 2026-08-17 | ✅ Corrigido e confirmado no `main` (12/2026) |
+| Logout de expiração só no mount, sem timer no `exp` | 2026-08-17 | ✅ Corrigido e confirmado no `main` (12/2026) |
+| `isAdminRoute` não cobria sub-rotas da rota admin | 2026-08-17 | ✅ Corrigido e confirmado no `main` (12/2026) |
+| 2 itens novos de menu (`Ranking 3 Estrelas`, `Gerar Convites`) sem flag `admin` | 2026-12-11 | ✅ Sem achado — seguem as duas barreiras do registry |
 | Token em localStorage/sessionStorage sem isolamento entre módulos remotos | 2026-08-07 | 🟡 Pendência de arquitetura (VO todo) — ver Pendências |
 | SSO Academy/Creators não fechado | 2026-08-07 | 🟡 Pendência de produto/arquitetura — ver Pendências |
 | Módulos remotos sem SRI/hash, terceiro com confiança total | 2026-08-07 | 🟡 Pendência de arquitetura (host + CI/CD do terceiro) — ver Pendências |
